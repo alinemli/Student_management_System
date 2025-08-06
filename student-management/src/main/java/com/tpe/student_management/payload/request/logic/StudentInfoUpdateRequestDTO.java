@@ -1,0 +1,37 @@
+package com.tpe.student_management.payload.request.logic;
+
+import lombok.*;
+
+import javax.validation.constraints.*;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder(toBuilder = true)
+public class StudentInfoUpdateRequestDTO {
+    //educationTermId ve lessonId fieldlari olmasa da olur. Degisitirilememesi beklenen bilgilerdir.
+    @NotNull(message = "please select education term")
+    private Long educationTermId;
+
+    @DecimalMax("100.0")
+    @DecimalMin("0.0")
+    @NotNull(message = "Please enter midterm exam")
+    private Double midtermExam;
+
+    @DecimalMax("100.0")
+    @DecimalMin("0.0")
+    @NotNull(message = "Please enter final exam")
+    private Double finalExam;
+
+    @NotNull(message = "Please enter absentee")
+    private Integer absentee;
+
+    @NotNull(message = "Please enter info")
+    @Size(min = 10, max=200, message = "Info should be at least 10 chars")
+    @Pattern(regexp = "\\A(?!\\s*\\Z).+" ,message="Info must consist of the characters .")
+    private String infoNote;
+
+    @NotNull(message = "Please select lesson")
+    private Long lessonId;
+}
